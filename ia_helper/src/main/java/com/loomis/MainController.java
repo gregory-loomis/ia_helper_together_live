@@ -1,11 +1,9 @@
 package com.loomis;
 
-import java.util.Scanner;
-
 import com.loomis.crit_a.CritA_controller;
 
 public class MainController {
-    private final Scanner scan = new Scanner(System.in);
+    
     private String[] menu;
 
     public MainController() {
@@ -17,7 +15,7 @@ public class MainController {
             view.displayMenu();
 
             try {
-                choice = scan.nextInt();
+                choice = Input.SCAN.nextInt();
                 App.clearTerminal();
                 handleChoice(choice);
             } catch (Exception e) {
@@ -25,11 +23,11 @@ public class MainController {
                 System.out.println(e.getMessage());
                 choice = -1;
                 System.out.println("You need to type a number");
-                scan.nextLine();
+                Input.SCAN.nextLine();
             }
             
         }
-        System.exit(0);
+        
     }
 
     private void handleChoice(int choice) {

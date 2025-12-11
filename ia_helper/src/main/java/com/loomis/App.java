@@ -9,6 +9,7 @@ public class App
     public static void main( String[] args )
     {
         openMainController();
+        Input.close();
     }
 
     private static MainController openMainController(){ return new MainController();}
