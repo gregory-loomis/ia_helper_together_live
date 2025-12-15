@@ -1,49 +1,18 @@
 package com.loomis.crit_a;
 
-import com.loomis.App;
-import com.loomis.Input;
-import com.loomis.Menus;
+import com.loomis.abstract_classes.Controller;
 
-public class CritA_controller {
-    private final String[] menu;
-    private final CritA_view view;
-    private final CritA_model model;
-
-    public CritA_controller(){
-        menu = Menus.getCritAMenu();
-        view = new CritA_view(menu);
-        model = new CritA_model();
-
-        App.clearTerminal();
-        menuChoiceListener();
+public class CritA_controller extends Controller{
+    public CritA_controller(String[] menu){
+        super("Criterion A", menu, new CritA_model(), new CritA_view(menu));
+        
     }
 
-    private void menuChoiceListener() {
-        int choice = -1;
-        while(choice != 0){
-            view.displayMenu();
-            try {
-                choice = Input.SCAN.nextInt();
-                App.clearTerminal();
-                if(choice >= 0 && choice < menu.length){
-                    handleChoice(choice);
-                }else{
-                    choice = -1;
-                    view.displayError();
-                    Input.SCAN.nextLine();
-                }
-            } catch (Exception e) {                
-                App.clearTerminal();
-                System.out.println(e.getMessage());
-                Input.SCAN.nextLine();
-                choice = -1;
-                view.displayError();
-            }
-        }
-    }
+   
 
     //"Markscheme", "Examples", "Interview Questions", "Create/Edit", "Delete", "Back to Main"
-    private void handleChoice(int choice) {
+    @Override
+    protected void handleChoice(int choice) {
         switch(choice){
             case 1 -> markscheme();
             case 2 -> example();
@@ -60,13 +29,13 @@ public class CritA_controller {
     }
 
     private void example() {
-        String example = model.getExample();
+        String example = ((CritA_model)model).getExample();
         view.displayExample(example);
     }
 
     private void questions() {
-        String questions = model.getQuestions();
-        view.displayQuestions(questions);
+        String questions = ((CritA_model)model).getQuestions();
+        ((CritA_view)view).displayQuestions(questions);
     }
 
     private void editor() {

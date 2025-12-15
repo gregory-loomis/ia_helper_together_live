@@ -12,7 +12,7 @@ public class MainController {
         int choice = -1;
         App.clearTerminal();
         while (choice != 0) {
-            view.displayMenu();
+            view.displayMenu("Main");
 
             try {
                 choice = Input.SCAN.nextInt();
@@ -44,5 +44,5 @@ public class MainController {
         System.out.println();
     }
 
-    private CritA_controller openCritA(){ return new CritA_controller();}
+    private CritA_controller openCritA(){ return new CritA_controller(Menus.getCritAMenu());}
 }
