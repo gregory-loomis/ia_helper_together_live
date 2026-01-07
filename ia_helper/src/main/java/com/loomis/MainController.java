@@ -1,36 +1,15 @@
 package com.loomis;
 
+import com.loomis.abstract_classes.Controller;
 import com.loomis.crit_a.CritA_controller;
 
-public class MainController {
-    
-    private String[] menu;
-
+public class MainController extends Controller{
     public MainController() {
-        menu = Menus.getMainMenu();
-        MainView view = new MainView(menu);
-        int choice = -1;
-        App.clearTerminal();
-        while (choice != 0) {
-            view.displayMenu("Main");
-
-            try {
-                choice = Input.SCAN.nextInt();
-                App.clearTerminal();
-                handleChoice(choice);
-            } catch (Exception e) {
-                App.clearTerminal();
-                System.out.println(e.getMessage());
-                choice = -1;
-                System.out.println("You need to type a number");
-                Input.SCAN.nextLine();
-            }
-            
-        }
-        
+        super("Main", Menus.getMainMenu(), null, new MainView(Menus.getMainMenu()));
     }
 
-    private void handleChoice(int choice) {
+    @Override
+    protected void handleChoice(int choice) {
         switch (choice) {
             case 1 -> openCritA();
             case 2 -> System.out.println("TODO: CritB");
